@@ -52,9 +52,9 @@ def preprocess(image_path):
 
     # Preprocesado ligero
     denoise = cv2.fastNlMeansDenoising(corrected, None, 20, 7, 21)
-    cv2.imwrite("1_gray.png", gray)
-    cv2.imwrite("2_rotated.png", corrected)
-    cv2.imwrite("3_final.png", denoise)
+    # cv2.imwrite("1_gray.png", gray)
+    # cv2.imwrite("2_rotated.png", corrected)
+    # cv2.imwrite("3_final.png", denoise)
 
     return denoise
 
@@ -62,14 +62,14 @@ def preprocess(image_path):
 def ocr(image):
     pil = Image.fromarray(image)
 
-    #config = r'--oem 3 --psm 6'
-    config = r'--oem 3 --psm 6 -c textord_heavy_nr=1'
+    config = r'--oem 3 --psm 6'
+    #config = r'--oem 3 --psm 6 -c textord_heavy_nr=1'
     #config = r'--oem 3 --psm 3'
-    return pytesseract.image_to_string(pil, lang="spa", config=config)
+    return pytesseract.image_to_string(pil, lang="eng", config=config)
 
 
 if __name__ == "__main__":
-    img_path = "images/bar_code.jpeg"
+    img_path = "images/image.jpg"
 
     processed = preprocess(img_path)
     text = ocr(processed)
